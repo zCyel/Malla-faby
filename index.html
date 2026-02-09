@@ -4,304 +4,264 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Malla Curricular - Relaciones Internacionales</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-pink: #ffb6c1;
-            --dark-pink: #ff85a2;
-            --soft-pink: #fff0f3;
-            --locked-gray: #e0e0e0;
+            --bg-color: #faf9f6;
+            --header-pink: #fce4ec;
+            --approved-green: #e8f5e9;
+            --locked-gray: #f5f5f5;
             --text-color: #4a4a4a;
-            --bg-color: #fdf6f7;
+            --border-pink: #f8bbd0;
+            --accent-green: #81c784;
+            --accent-pink: #f06292;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Quicksand', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
             padding: 20px;
         }
 
-        h1 {
+        header {
             text-align: center;
-            color: var(--dark-pink);
-            font-weight: 600;
+            padding: 20px;
+            background-color: var(--header-pink);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid var(--border-pink);
         }
 
         .container {
             display: flex;
-            overflow-x: auto;
             gap: 20px;
-            padding: 20px;
-            padding-bottom: 50px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            align-items: flex-start;
         }
 
         .ciclo {
-            min-width: 220px;
+            min-width: 250px;
             background: rgba(255, 255, 255, 0.5);
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 10px;
-            border: 2px solid var(--primary-pink);
+            border: 1px dashed var(--border-pink);
         }
 
         .ciclo h3 {
             text-align: center;
-            font-size: 1.1rem;
-            color: var(--dark-pink);
-            border-bottom: 2px solid var(--primary-pink);
-            padding-bottom: 5px;
+            color: var(--accent-pink);
+            border-bottom: 2px solid var(--header-pink);
+            padding-bottom: 10px;
         }
 
         .materia {
-            position: relative;
             background: white;
-            margin-bottom: 12px;
-            padding: 12px;
+            border: 2px solid var(--border-pink);
             border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            font-size: 0.85rem;
-            border: 2px solid transparent;
-            user-select: none;
+            position: relative;
+            font-size: 0.9rem;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.02);
         }
 
-        .materia:hover:not(.locked) {
+        .materia:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(255, 133, 162, 0.2);
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.05);
         }
 
-        .materia.approved {
-            background-color: var(--primary-pink);
-            color: white;
-            border-color: var(--dark-pink);
+        .materia.aprobada {
+            background-color: var(--approved-green);
+            border-color: var(--accent-green);
         }
 
-        .materia.locked {
+        .materia.bloqueada {
             background-color: var(--locked-gray);
+            border-color: #d1d1d1;
             cursor: not-allowed;
-            color: #999;
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
-        /* Tooltip */
-        .materia.locked::after {
+        .materia.bloqueada:hover::after {
             content: "Requisito: " attr(data-requisito);
             position: absolute;
             bottom: 110%;
             left: 50%;
             transform: translateX(-50%);
-            background: #333;
+            background: #444;
             color: white;
             padding: 5px 10px;
             border-radius: 5px;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             white-space: nowrap;
-            visibility: hidden;
-            opacity: 0;
-            transition: opacity 0.3s;
             z-index: 10;
         }
 
-        .materia.locked:hover::after {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .uv-tag {
+        .uv-badge {
+            display: inline-block;
+            background: var(--header-pink);
+            padding: 2px 8px;
+            border-radius: 10px;
             font-size: 0.7rem;
-            font-weight: bold;
-            display: block;
             margin-top: 5px;
-            opacity: 0.7;
+            font-weight: bold;
         }
 
         .stats {
             text-align: center;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            background: white;
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 20px;
-            left: 50%;
-            position: relative;
-            transform: translateX(-50%);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-top: 20px;
+            font-weight: 600;
         }
 
-        /* Scrollbar styling */
-        ::-webkit-scrollbar { height: 10px; }
-        ::-webkit-scrollbar-track { background: var(--soft-pink); }
-        ::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 10px; }
+        /* Estilo para el scrollbar */
+        ::-webkit-scrollbar { height: 8px; }
+        ::-webkit-scrollbar-thumb { background: var(--border-pink); border-radius: 10px; }
     </style>
 </head>
 <body>
 
-    <h1>Mi Progreso: RRII</h1>
-    
-    <div class="stats">
-        Progreso: <span id="progress-val">0</span> / 50 materias
+<header>
+    <h1>Malla Curricular Interactiva</h1>
+    <h2>Licenciatura en Relaciones Internacionales</h2>
+    <p>Haz clic en las materias para marcar tu progreso</p>
+</header>
+
+<div class="container" id="malla">
     </div>
 
-    <div class="container" id="malla">
-        </div>
+<div class="stats">
+    Progreso: <span id="progreso-texto">0</span>/50 materias completadas
+</div>
 
-    <script>
-        const materias = [
-            // CICLO I
-            { id: 1, ciclo: 1, nombre: "Inglés Básico I", req: [], uv: 4 },
-            { id: 2, ciclo: 1, nombre: "Introducción al Derecho I", req: [], uv: 4 },
-            { id: 3, ciclo: 1, nombre: "Ética y Des. Profesional", req: [], uv: 4 },
-            { id: 4, ciclo: 1, nombre: "Sociología General", req: [], uv: 4 },
-            { id: 5, ciclo: 1, nombre: "TICs", req: [], uv: 4 },
+<script>
+    // Datos extraídos de tus imágenes
+    const materias = [
+        // Ciclo 1
+        { id: 1, nombre: "Inglés Básico I", req: null, uv: 4, ciclo: 1 },
+        { id: 2, nombre: "Introducción al Derecho I", req: null, uv: 4, ciclo: 1 },
+        { id: 3, nombre: "Ética y Desarrollo Profesional", req: null, uv: 4, ciclo: 1 },
+        { id: 4, nombre: "Sociología General", req: null, uv: 4, ciclo: 1 },
+        { id: 5, nombre: "Tecnologías de la Inf. y Com.", req: null, uv: 4, ciclo: 1 },
+        
+        // Ciclo 2
+        { id: 6, nombre: "Inglés Básico II", req: 1, reqNombre: "Inglés Básico I", uv: 4, ciclo: 2 },
+        { id: 7, nombre: "Historia de las RRII", req: 2, reqNombre: "Inst. al Derecho I", uv: 4, ciclo: 2 },
+        { id: 8, nombre: "Expresión Oral y Escrita", req: null, uv: 4, ciclo: 2 },
+        { id: 9, nombre: "Sociología Política", req: 4, reqNombre: "Sociología General", uv: 4, ciclo: 2 },
+        { id: 10, nombre: "Economía y Liderazgo Emp.", req: null, uv: 4, ciclo: 2 },
 
-            // CICLO II
-            { id: 6, ciclo: 2, nombre: "Inglés Básico II", req: [1], uv: 4 },
-            { id: 7, ciclo: 2, nombre: "Hist. Relaciones Internacionales", req: [2], uv: 4 },
-            { id: 8, ciclo: 2, nombre: "Expresión Oral y Escrita", req: [], uv: 4 },
-            { id: 9, ciclo: 2, nombre: "Sociología Política", req: [4], uv: 4 },
-            { id: 10, ciclo: 2, nombre: "Economía y Liderazgo", req: [], uv: 4 },
+        // Ciclo 3
+        { id: 11, nombre: "Inglés Intermedio I", req: 6, reqNombre: "Inglés Básico II", uv: 4, ciclo: 3 },
+        { id: 12, nombre: "Intro. a las RRII", req: 7, reqNombre: "Historia de las RRII", uv: 6, ciclo: 3 },
+        { id: 13, nombre: "Métodos y Técnicas de Inv.", req: null, uv: 4, ciclo: 3 },
+        { id: 14, nombre: "Teoría de la C. Política y Estado", req: 9, reqNombre: "Sociología Política", uv: 4, ciclo: 3 },
+        { id: 15, nombre: "Cultura General", req: null, uv: 6, ciclo: 3 },
 
-            // CICLO III
-            { id: 11, ciclo: 3, nombre: "Inglés Intermedio I", req: [6], uv: 4 },
-            { id: 12, ciclo: 3, nombre: "Intro. a las RRII", req: [7], uv: 6 },
-            { id: 13, ciclo: 3, nombre: "Métodos de Investigación", req: [], uv: 4 },
-            { id: 14, ciclo: 3, nombre: "Teoría Política y Estado", req: [9], uv: 4 },
-            { id: 15, ciclo: 3, nombre: "Cultura General", req: [], uv: 6 },
+        // Ciclo 4
+        { id: 16, nombre: "Inglés Intermedio II", req: 11, reqNombre: "Inglés Intermedio I", uv: 4, ciclo: 4 },
+        { id: 17, nombre: "Teoría de las RRII", req: 12, reqNombre: "Intro. a las RRII", uv: 4, ciclo: 4 },
+        { id: 18, nombre: "Derecho Constitucional I", req: 14, reqNombre: "Teoría de la C. Política", uv: 4, ciclo: 4 },
+        { id: 19, nombre: "Geopolítica y Diplomacia", req: 9, reqNombre: "Sociología Política", uv: 4, ciclo: 4 },
+        { id: 20, nombre: "Antropología Cultural", req: 15, reqNombre: "Cultura General", uv: 4, ciclo: 4 },
 
-            // CICLO IV
-            { id: 16, ciclo: 4, nombre: "Inglés Intermedio II", req: [11], uv: 4 },
-            { id: 17, ciclo: 4, nombre: "Teoría de las RRII", req: [12], uv: 4 },
-            { id: 18, ciclo: 4, nombre: "Derecho Constitucional I", req: [14], uv: 4 },
-            { id: 19, ciclo: 4, nombre: "Geopolítica y Diplomacia", req: [9], uv: 4 },
-            { id: 20, ciclo: 4, nombre: "Antropología Cultural", req: [15], uv: 4 },
+        // Ciclo 5
+        { id: 21, nombre: "Inglés Avanzado I", req: 16, reqNombre: "Inglés Intermedio II", uv: 4, ciclo: 5 },
+        { id: 22, nombre: "Cooperación Internacional", req: 17, reqNombre: "Teoría de las RRII", uv: 4, ciclo: 5 },
+        { id: 23, nombre: "Der. Constitucional y Sist. Electoral", req: 18, reqNombre: "Derecho Constitucional I", uv: 4, ciclo: 5 },
+        { id: 24, nombre: "Entorno Político Latinoamericano", req: 19, reqNombre: "Geopolítica y Diplomacia", uv: 4, ciclo: 5 },
+        { id: 25, nombre: "Tendencias Económicas", req: 10, reqNombre: "Economía y Liderazgo", uv: 4, ciclo: 5 },
 
-            // CICLO V
-            { id: 21, ciclo: 5, nombre: "Inglés Avanzado I", req: [16], uv: 4 },
-            { id: 22, ciclo: 5, nombre: "Cooperación Internacional", req: [17], uv: 4 },
-            { id: 23, ciclo: 5, nombre: "Der. Constitucional y Electoral", req: [18], uv: 4 },
-            { id: 24, ciclo: 5, nombre: "Entorno Político Latinoamericano", req: [19], uv: 4 },
-            { id: 25, ciclo: 5, nombre: "Tendencias Económicas", req: [10], uv: 4 },
+        // ... Agregando algunos de los niveles superiores según tus capturas
+        // Ciclo 7 (Ejemplo basado en imagen 5)
+        { id: 31, nombre: "Desarrollo Hab. Lingüísticas", req: 21, reqNombre: "Inglés Avanzado I", uv: 4, ciclo: 7 },
+        { id: 33, nombre: "Derecho Aduanero", req: 28, reqNombre: "Der. Administrativo (Ciclo 6)", uv: 4, ciclo: 7 },
+        
+        // Ciclo 9 (Imagen 3)
+        { id: 41, nombre: "Protocolo y Ceremonial", req: 31, reqNombre: "Desarrollo Hab. Ling.", uv: 4, ciclo: 9 },
+        { id: 42, nombre: "Derecho Marítimo", req: 33, reqNombre: "Derecho Aduanero", uv: 4, ciclo: 9 },
+        
+        // Ciclo 10 (Imagen 4)
+        { id: 46, nombre: "Prácticas Diplomáticas", req: 41, reqNombre: "Protocolo y Ceremonial", uv: 4, ciclo: 10 },
+        { id: 47, nombre: "Medio Ambiente y Des. Sost.", req: 42, reqNombre: "Derecho Marítimo", uv: 4, ciclo: 10 }
+    ];
 
-            // CICLO VI
-            { id: 26, ciclo: 6, nombre: "Inglés Avanzado II", req: [21], uv: 4 },
-            { id: 27, ciclo: 6, nombre: "Lectura y Redacción I", req: [16], uv: 4 },
-            { id: 28, ciclo: 6, nombre: "Derecho Administrativo", req: [23], uv: 4 },
-            { id: 29, ciclo: 6, nombre: "Política Internacional", req: [24], uv: 6 },
-            { id: 30, ciclo: 6, nombre: "Economía y Comercio Int.", req: [25], uv: 4 },
+    let aprobadas = JSON.parse(localStorage.getItem('materiaProgreso')) || [];
 
-            // CICLO VII
-            { id: 31, ciclo: 7, nombre: "Desarrollo Hab. Lingüísticas", req: [21], uv: 4 },
-            { id: 32, ciclo: 7, nombre: "Lectura y Redacción II", req: [27], uv: 4 },
-            { id: 33, ciclo: 7, nombre: "Derecho Aduanero", req: [28], uv: 4 },
-            { id: 34, ciclo: 7, nombre: "Derecho Internacional Público", req: [29], uv: 4 },
-            { id: 35, ciclo: 7, nombre: "Finanzas Internacionales", req: [25], uv: 4 },
+    function renderMalla() {
+        const mallaDiv = document.getElementById('malla');
+        mallaDiv.innerHTML = '';
 
-            // CICLO VIII
-            { id: 36, ciclo: 8, nombre: "Discurso Público en Inglés", req: [31], uv: 4 },
-            { id: 37, ciclo: 8, nombre: "Globalización y Libre Comercio", req: [33], uv: 4 },
-            { id: 38, ciclo: 8, nombre: "Organismos Internacionales", req: [34], uv: 4 },
-            { id: 39, ciclo: 8, nombre: "Derecho Internacional Privado", req: [34], uv: 4 },
-            { id: 40, ciclo: 8, nombre: "Negocios Internacionales", req: [35], uv: 4 },
+        // Agrupar por ciclos (1 al 10)
+        for (let i = 1; i <= 10; i++) {
+            const cicloMaterias = materias.filter(m => m.ciclo === i);
+            if (cicloMaterias.length === 0) continue;
 
-            // CICLO IX
-            { id: 41, ciclo: 9, nombre: "Protocolo y Ceremonial", req: [31], uv: 4 },
-            { id: 42, ciclo: 9, nombre: "Derecho Marítimo", req: [33], uv: 4 },
-            { id: 43, ciclo: 9, nombre: "Solución Alterna Conflictos", req: [34], uv: 4 },
-            { id: 44, ciclo: 9, nombre: "Mercadeo Internacional", req: [40], uv: 4 },
-            { id: 45, ciclo: 9, nombre: "Formulación de Proyectos", req: [], uv: 4, minUV: 132 },
+            const cicloDiv = document.createElement('div');
+            cicloDiv.className = 'ciclo';
+            cicloDiv.innerHTML = `<h3>Ciclo ${i}</h3>`;
 
-            // CICLO X
-            { id: 46, ciclo: 10, nombre: "Prácticas Diplomáticas", req: [41], uv: 4 },
-            { id: 47, ciclo: 10, nombre: "Medio Ambiente", req: [42], uv: 4 },
-            { id: 48, ciclo: 10, nombre: "Der. Hum. y Derechos Humanos", req: [43], uv: 4 },
-            { id: 49, ciclo: 10, nombre: "Contexto Jurídico Int.", req: [38], uv: 4 },
-            { id: 50, ciclo: 10, nombre: "Análisis Global", req: [], uv: 4, minUV: 140 }
-        ];
-
-        let aprobadas = JSON.parse(localStorage.getItem('aprobadasRRII')) || [];
-
-        function renderMalla() {
-            const malla = document.getElementById('malla');
-            malla.innerHTML = '';
-            
-            // Calcular UVs acumuladas (solo materias aprobadas)
-            const totalUV = materias
-                .filter(m => aprobadas.includes(m.id))
-                .reduce((acc, m) => acc + m.uv, 0);
-
-            for (let i = 1; i <= 10; i++) {
-                const cicloDiv = document.createElement('div');
-                cicloDiv.className = 'ciclo';
-                cicloDiv.innerHTML = `<h3>Ciclo ${i}</h3>`;
+            cicloMaterias.forEach(m => {
+                const isAprobada = aprobadas.includes(m.id);
+                const isBloqueada = m.req && !aprobadas.includes(m.req);
                 
-                const materiasCiclo = materias.filter(m => m.ciclo === i);
+                const materiaDiv = document.createElement('div');
+                materiaDiv.className = `materia ${isAprobada ? 'aprobada' : ''} ${isBloqueada ? 'bloqueada' : ''}`;
+                materiaDiv.innerHTML = `
+                    <strong>${m.nombre}</strong><br>
+                    <span class="uv-badge">${m.uv} UV</span>
+                `;
                 
-                materiasCiclo.forEach(m => {
-                    const mDiv = document.createElement('div');
-                    const isApproved = aprobadas.includes(m.id);
-                    
-                    // Verificar si cumple requisitos de materias
-                    const reqsMet = m.req.every(rId => aprobadas.includes(rId));
-                    // Verificar si cumple requisitos de UV (para materias de ciclo IX y X)
-                    const uvMet = m.minUV ? totalUV >= m.minUV : true;
-                    
-                    const isLocked = !reqsMet || !uvMet;
+                if (isBloqueada) {
+                    materiaDiv.setAttribute('data-requisito', m.reqNombre);
+                } else {
+                    materiaDiv.onclick = () => toggleMateria(m.id);
+                }
 
-                    mDiv.className = `materia ${isApproved ? 'approved' : ''} ${isLocked ? 'locked' : ''}`;
-                    
-                    // Texto del tooltip
-                    let reqText = m.req.map(rId => materias.find(mat => mat.id === rId).nombre).join(', ');
-                    if (m.minUV) reqText += ` ${m.minUV} UVs ganadas`;
-                    if (m.req.length === 0 && !m.minUV) reqText = "Bachillerato";
-
-                    mDiv.dataset.requisito = reqText;
-                    mDiv.innerHTML = `
-                        <strong>${m.nombre}</strong>
-                        <span class="uv-tag">${m.uv} UV</span>
-                    `;
-
-                    if (!isLocked) {
-                        mDiv.onclick = () => toggleMateria(m.id);
-                    }
-                    
-                    cicloDiv.appendChild(mDiv);
-                });
-                
-                malla.appendChild(cicloDiv);
-            }
-            
-            document.getElementById('progress-val').innerText = aprobadas.length;
+                cicloDiv.appendChild(materiaDiv);
+            });
+            mallaDiv.appendChild(cicloDiv);
         }
+        actualizarStats();
+    }
 
-        function toggleMateria(id) {
-            if (aprobadas.includes(id)) {
-                // Si desaprueba una materia, se deben desaprobar las que dependan de ella (cascada)
-                aprobadas = aprobadas.filter(mid => mid !== id);
-                checkCascadingLocks();
-            } else {
-                aprobadas.push(id);
-            }
-            localStorage.setItem('aprobadasRRII', JSON.stringify(aprobadas));
-            renderMalla();
+    function toggleMateria(id) {
+        if (aprobadas.includes(id)) {
+            // Si desapruebas una, se deben quitar las que dependen de ella (cascada)
+            aprobadas = aprobadas.filter(mid => mid !== id);
+            // Lógica simple: si quito un requisito, invalido las posteriores que lo necesitan
+            checkCascada();
+        } else {
+            aprobadas.push(id);
         }
-
-        function checkCascadingLocks() {
-            let changed = true;
-            while (changed) {
-                changed = false;
-                aprobadas = aprobadas.filter(id => {
-                    const m = materias.find(mat => mat.id === id);
-                    const canStay = m.req.every(rId => aprobadas.includes(rId));
-                    if (!canStay) changed = true;
-                    return canStay;
-                });
-            }
-        }
-
+        localStorage.setItem('materiaProgreso', JSON.stringify(aprobadas));
         renderMalla();
-    </script>
+    }
+
+    function checkCascada() {
+        let cambio = true;
+        while (cambio) {
+            cambio = false;
+            aprobadas.forEach(id => {
+                const m = materias.find(mat => mat.id === id);
+                if (m.req && !aprobadas.includes(m.req)) {
+                    aprobadas = aprobadas.filter(mid => mid !== id);
+                    cambio = true;
+                }
+            });
+        }
+    }
+
+    function actualizarStats() {
+        document.getElementById('progreso-texto').innerText = aprobadas.length;
+    }
+
+    renderMalla();
+</script>
+
 </body>
 </html>
